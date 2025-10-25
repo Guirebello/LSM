@@ -1,43 +1,22 @@
 package main
 
 import (
-	// "fmt"
 	"log"
-	"os"
-	// "github.com/charmbracelet/bubbles/textinput"
+
+	"github.com/Guirebello/LSM/internal/ui"
 	tea "github.com/charmbracelet/bubbletea"
 )
 
-// Stuff bellow is required by bubbleTea
-// Based in the elm architecture model
-
-type model struct{}
-
-func initialModel() model {
-	return model{}
-}
-
-func (m model) Init() tea.Cmd {
-	return nil
-}
-
-func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
-	if val, ok := msg.(tea.KeyMsg); ok {
-		key := val.String()
-		os.WriteFile()
-		// return m, tea.Quit
+func main() {
+	// Inicializar o modelo
+	model, err := ui.InitialModel()
+	if err != nil {
+		log.Fatal("Erro ao inicializar modelo:", err)
 	}
 
-	return m, nil
-}
-
-func (m model) View() string {
-	return "Meus parabens"
-}
-
-func main() {
-	p := tea.NewProgram(initialModel())
+	// Criar e executar o programa
+	p := tea.NewProgram(model, tea.WithAltScreen())
 	if _, err := p.Run(); err != nil {
-		log.Fatal(err)
+		log.Fatal("Erro ao executar programa:", err)
 	}
 }
